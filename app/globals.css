@@ -1,0 +1,525 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Premium iOS 26 color palette with refined pastels and luminous depth */
+  /* Primary turquoise gradient for main actions and accents */
+  --background: oklch(0.98 0.008 200);
+  --foreground: oklch(0.18 0.015 200);
+  --card: oklch(0.99 0.004 200);
+  --card-foreground: oklch(0.18 0.015 200);
+  --popover: oklch(0.99 0.004 200);
+  --popover-foreground: oklch(0.18 0.015 200);
+
+  /* Primary turquoise (#00B4D8 → #48CAE4) */
+  --primary: oklch(0.58 0.18 190);
+  --primary-foreground: oklch(0.98 0.008 200);
+
+  /* Secondary soft blue for secondary actions */
+  --secondary: oklch(0.72 0.08 210);
+  --secondary-foreground: oklch(0.18 0.015 200);
+
+  /* Muted soft gray for secondary text */
+  --muted: oklch(0.92 0.005 200);
+  --muted-foreground: oklch(0.5 0.01 200);
+
+  /* Accent mint green for highlights */
+  --accent: oklch(0.68 0.12 180);
+  --accent-foreground: oklch(0.18 0.015 200);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0.008 200);
+  --border: oklch(0.92 0.008 200);
+  --input: oklch(0.95 0.006 200);
+  --ring: oklch(0.58 0.18 190);
+
+  /* Refined chart colors with pastel palette */
+  /* Chart 1: Turquoise for primary metrics */
+  --chart-1: oklch(0.58 0.18 190);
+  /* Chart 2: Soft blue for secondary metrics */
+  --chart-2: oklch(0.72 0.08 210);
+  /* Chart 3: Mint green for tertiary metrics */
+  --chart-3: oklch(0.68 0.12 180);
+  /* Chart 4: Coral accent for highlights */
+  --chart-4: oklch(0.62 0.16 30);
+  /* Chart 5: Lavender for additional data */
+  --chart-5: oklch(0.65 0.08 280);
+
+  --radius: 0.75rem;
+  --sidebar: oklch(0.25 0.08 200);
+  --sidebar-foreground: oklch(0.95 0.01 160);
+  --sidebar-primary: oklch(0.58 0.18 190);
+  --sidebar-primary-foreground: oklch(0.25 0.08 200);
+  --sidebar-accent: oklch(0.68 0.12 180);
+  --sidebar-accent-foreground: oklch(0.95 0.01 160);
+  --sidebar-border: oklch(0.3 0.08 200);
+  --sidebar-ring: oklch(0.58 0.18 190);
+}
+
+.dark {
+  /* Dark mode with refined iOS 26 aesthetic */
+  --background: oklch(0.08 0.02 200);
+  --foreground: oklch(0.95 0.01 160);
+  --card: oklch(0.12 0.015 200);
+  --card-foreground: oklch(0.95 0.01 160);
+  --popover: oklch(0.12 0.015 200);
+  --popover-foreground: oklch(0.95 0.01 160);
+
+  /* Brighter turquoise for dark mode */
+  --primary: oklch(0.65 0.18 190);
+  --primary-foreground: oklch(0.08 0.02 200);
+
+  /* Lighter soft blue */
+  --secondary: oklch(0.78 0.08 210);
+  --secondary-foreground: oklch(0.08 0.02 200);
+
+  /* Lighter muted for dark mode */
+  --muted: oklch(0.2 0.01 200);
+  --muted-foreground: oklch(0.65 0.01 200);
+
+  /* Brighter mint green */
+  --accent: oklch(0.75 0.12 180);
+  --accent-foreground: oklch(0.08 0.02 200);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.95 0.01 160);
+  --border: oklch(0.2 0.01 200);
+  --input: oklch(0.15 0.01 200);
+  --ring: oklch(0.65 0.18 190);
+
+  /* Brighter chart colors for dark mode */
+  --chart-1: oklch(0.65 0.18 190);
+  --chart-2: oklch(0.78 0.08 210);
+  --chart-3: oklch(0.75 0.12 180);
+  --chart-4: oklch(0.7 0.16 30);
+  --chart-5: oklch(0.72 0.08 280);
+
+  --sidebar: oklch(0.25 0.08 200);
+  --sidebar-foreground: oklch(0.95 0.01 160);
+  --sidebar-primary: oklch(0.65 0.18 190);
+  --sidebar-primary-foreground: oklch(0.25 0.08 200);
+  --sidebar-accent: oklch(0.75 0.12 180);
+  --sidebar-accent-foreground: oklch(0.95 0.01 160);
+  --sidebar-border: oklch(0.3 0.08 200);
+  --sidebar-ring: oklch(0.65 0.18 190);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Enhanced background with softer, more luminous gradient for iOS 26 aesthetic */
+.health-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(135deg, #f5fbff 0%, #f9feff 50%, #f7fcff 100%);
+  filter: blur(1px);
+}
+
+.dark .health-background {
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1428 100%);
+}
+
+/* Premium frosted glass with enhanced blur, softer borders, and refined depth */
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 32px
+    rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+}
+
+.glass:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 12px 48px
+    rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dark .glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 32px
+    rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dark .glass:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 48px
+    rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Enhanced glass-card with stronger depth and refined reflection */
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 32px
+    rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 28px;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 32px
+    rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dark .glass-card:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 32px
+    rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Enhanced glass button with turquoise gradient and refined glow */
+.glass-button {
+  background: linear-gradient(135deg, #00b4d8 0%, #48cae4 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 32px
+    rgba(0, 180, 216, 0.35), 0 2px 8px rgba(0, 180, 216, 0.2);
+  border-radius: 28px;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+}
+
+.glass-button:hover {
+  background: linear-gradient(135deg, #00b4d8 0%, #48cae4 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 32px
+    rgba(0, 180, 216, 0.35), 0 2px 8px rgba(0, 180, 216, 0.2);
+}
+
+.glass-button-secondary {
+  background: linear-gradient(135deg, #007aff 0%, #5ac8fa 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 32px
+    rgba(0, 122, 255, 0.35), 0 2px 8px rgba(0, 122, 255, 0.2);
+  border-radius: 28px;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-button-secondary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+}
+
+.glass-button-secondary:hover {
+  background: linear-gradient(135deg, #007aff 0%, #5ac8fa 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 32px
+    rgba(0, 122, 255, 0.35), 0 2px 8px rgba(0, 122, 255, 0.2);
+}
+
+/* Dashboard sidebar with enhanced glass effect */
+.dashboard-sidebar {
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(40px) saturate(180%);
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+.dark .dashboard-sidebar {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced metric cards with stronger depth and refined glow */
+.metric-card {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 32px
+    rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 28px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+}
+
+.metric-card:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 12px 48px
+    rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-6px);
+}
+
+.dark .metric-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 32px
+    rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dark .metric-card:hover {
+  background-color: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 48px
+    rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
+  transform: translateY(-6px);
+}
+
+/* Enhanced chart container with stronger glass effect */
+.chart-container {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 28px;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 32px
+    rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chart-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+}
+
+.chart-container:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 12px 48px
+    rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-6px);
+}
+
+.dark .chart-container {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 32px
+    rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dark .chart-container:hover {
+  background-color: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 48px
+    rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
+  transform: translateY(-6px);
+}
+
+/* Bottom navigation bar with enhanced glass effect */
+.bottom-nav {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.4), 0 -8px 32px
+    rgba(0, 0, 0, 0.1), 0 -2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dark .bottom-nav {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.2), 0 -8px 32px
+    rgba(0, 0, 0, 0.3), 0 -2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Enhanced typography with refined text shadows for depth */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Smooth transitions and refined animations */
+@layer utilities {
+  .glass-transition {
+    @apply transition-all duration-400 ease-out;
+  }
+
+  .glass-glow {
+    @apply shadow-lg;
+  }
+
+  .glass-blur-in {
+    animation: blurIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .glass-fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .glass-slide-up {
+    animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .glass-scale-in {
+    animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@keyframes blurIn {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
